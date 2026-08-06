@@ -78,7 +78,7 @@ public class JournalWindow extends ApplicationWindow {
 				alert.setResponseAppearance(DISCARD, ResponseAppearance.DESTRUCTIVE);
 				alert.setDefaultResponse(SAVE);
 				Cancellable cancellable = new Cancellable();
-				alert.choose(JournalWindow.this, cancellable, (_, result, _) -> {
+				alert.choose(JournalWindow.this, cancellable, (result) -> {
 					String button = alert.chooseFinish(result);
 					switch (button) {
 					case "save": {
@@ -580,7 +580,7 @@ public class JournalWindow extends ApplicationWindow {
 	 */
 	private void onExistingBrowseAction() {
 		FileDialog fileDialog = new FileDialog();
-		fileDialog.open(this, null, (_, result, _) -> {
+		fileDialog.open(this, null, (result) -> {
 			try {
 				file = fileDialog.openFinish(result);
 				existingJournalLocation.setLabel(file.getPath().toString());
@@ -621,7 +621,7 @@ public class JournalWindow extends ApplicationWindow {
 	 */
 	private void onNewBrowseAction() {
 		FileDialog fileDialog = new FileDialog();
-		fileDialog.save(this, null, (_, result, _) -> {
+		fileDialog.save(this, null, (result) -> {
 			try {
 				file = fileDialog.saveFinish(result);
 				newJournalLocation.setLabel(file.getPath().toString());
@@ -716,7 +716,7 @@ public class JournalWindow extends ApplicationWindow {
 		alert.setResponseAppearance(SAVE, ResponseAppearance.SUGGESTED);
 		alert.setResponseAppearance(DISCARD, ResponseAppearance.DESTRUCTIVE);
 		alert.setDefaultResponse(SAVE);
-		alert.choose(this, null, (_, result, _) -> {
+		alert.choose(this, null, (result) -> {
 			String button = alert.chooseFinish(result);
 			switch (button) {
 			case "save": {
