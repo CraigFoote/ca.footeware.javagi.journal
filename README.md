@@ -47,7 +47,9 @@ The [flatpak-maven-plugin](https://github.com/CraigFoote/flatpak-maven-plugin) h
 Version 1.2.0 of the `flatpak-maven-plugin`  builds the `/target/app` folder with three goals:
 
 - `prepare-build` - Generate flatpak artifacts required for `flatpak-builder`.
+
 - `build-repo` - Calls `flatpak-builder` to create a flatpak repository from the prepared artifacts.
+
 - `export-flatpak` - Calls `flatpak` to build a .flatpak bundle from the repo.
 
 Along the way you may get some errors about missing flatpak runtimes. These can be fixed by installing them via, e.g.:
@@ -119,6 +121,7 @@ flatpak uninstall --delete-data ca.footeware.javagi.journal
 ## TODO
 
 - Code tweaks.
+
 - Release *ca.footeware.javagi.journal.flatpak* to [Flathub](https://flathub.org) for easy distribution and installation on clients.
 
 ---
