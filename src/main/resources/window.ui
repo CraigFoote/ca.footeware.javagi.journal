@@ -398,6 +398,4 @@
       </item>
     </section>
   </menu>
-  <object class="AdwTimedAnimation"/>
-  <object class="AdwTimedAnimation"/>
 </interface>
